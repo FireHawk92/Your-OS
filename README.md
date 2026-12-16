@@ -38,9 +38,13 @@ From a local checkout:
 1. Run `npm install`.
 2. Run `npm run dist`.
 
-This creates `dist/Your OS Setup 0.1.0.exe`, a per-user NSIS installer with a selectable install directory and desktop shortcut.
+This creates `dist/Your OS Setup 0.1.0-beta.1.exe`, a per-user NSIS installer with a selectable install directory and desktop shortcut.
 
 The current build is not code-signed. Windows SmartScreen may show an unknown-publisher warning. Only install builds you have verified.
+
+## Beta distribution status
+
+The source is public. The Windows installer is not published publicly yet. A closed beta should use an invite-only GitHub pre-release with a SHA-256 checksum and a clear unsigned/SmartScreen notice. See [docs/beta.md](docs/beta.md) for the handoff note, test checklist, and feedback template.
 
 ## License
 
