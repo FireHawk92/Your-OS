@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; connect-src 'self';">
+  <title>Your OS</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./renderer.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="orbit"></div>
+    <svg class="flow" viewBox="0 0 1200 800" preserveAspectRatio="none">
+      <path d="M-100 620 C 250 480, 420 700, 760 520 S 1100 300, 1300 420"/>
+    </svg>
+    <div class="sheen"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">Y</div>
+      <div class="brand-copy">
+        <div class="brand-name">Your OS</div>
+        <div class="brand-tagline">A little space for what you love.</div>
+      </div>
+      <button id="home-button" class="home-button" type="button" hidden>
+        <span class="home-icon" aria-hidden="true">⌂</span>
+        <span>Home</span>
+      </button>
+      <div class="local-badge"><span class="local-dot"></span> LIVE NEWS <span class="badge-divider">·</span> SAVED ON THIS PC</div>
+    </header>
+
+    <section class="interest-section" aria-label="Your interest tabs">
+      <div class="section-label-row">
+        <span class="section-label">YOUR INTERESTS</span>
+        <span id="interest-count" class="interest-count">0 spaces</span>
+      </div>
+      <div class="tab-row">
+        <div id="interest-tabs" class="interest-tabs" role="tablist" aria-label="Interests"></div>
+        <button id="add-interest-button" class="add-tab-button" type="button" aria-expanded="false" aria-controls="add-interest-form">
+          <span class="plus-icon" aria-hidden="true">+</span>
+          <span>New interest</span>
+        </button>
+      </div>
+      <form id="add-interest-form" class="add-interest-form" hidden>
+        <label for="new-interest-name">What are you curious about?</label>
+        <div class="composer-row">
+          <input id="new-interest-name" name="interest" maxlength="40" autocomplete="off" placeholder="For example, Space exploration" required>
+          <button class="primary-button" type="submit">Add interest</button>
+          <button id="cancel-add-button" class="quiet-button" type="button">Cancel</button>
+        </div>
+        <p class="composer-hint">This becomes your news search. You can switch interests at any time.</p>
+      </form>
+    </section>
+
+    <main class="main-content">
+      <section id="empty-state" class="empty-state" aria-labelledby="empty-title">
+        <div class="empty-orbit" aria-hidden="true"><span>✳</span></div>
+        <p class="eyebrow">START WITH ONE THING YOU LOVE</p>
+        <h1 id="empty-title">Make a space for an interest.</h1>
+        <p class="empty-description">Create an interest to build a live news feed around it. Switch tabs to move between the things you care about.</p>
+        <button id="first-interest-button" class="primary-button first-interest-button" type="button">Create your first interest <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section id="homepage" class="homepage" aria-labelledby="homepage-title" hidden>
+        <div class="homepage-hero">
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <div class="homepage-hero-copy">
+            <p class="eyebrow">YOUR OS</p>
+            <h1 id="homepage-title">What are you curious about today?</h1>
+            <p class="homepage-subtitle">Your spaces at a glance. Pick a topic to dive into its live feed or start a new one.</p>
+          </div>
+          <div class="homepage-hero-actions">
+            <button id="home-new-interest-button" class="primary-button" type="button">
+              <span aria-hidden="true">+</span>
+              <span>New interest</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="spaces-header">
+          <div class="spaces-heading">
+            <h2 class="spaces-title">Your spaces</h2>
+            <span id="spaces-count" class="interest-count">0 spaces</span>
+          </div>
+          <button id="refresh-highlights-button" class="refresh-button" type="button">
+            <span aria-hidden="true">↻</span>
+            <span>Refresh highlights</span>
+          </button>
+        </div>
+
+        <div id="spaces-grid" class="spaces-grid" role="list"></div>
+      </section>
+
+      <section id="interest-workspace" class="interest-workspace" aria-labelledby="interest-title" hidden>
+        <div class="workspace-topline">
+          <div class="workspace-heading">
+            <p id="interest-kicker" class="eyebrow">LIVE INTEREST FEED</p>
+            <h1 id="interest-title"></h1>
+            <p class="workspace-hint">Fresh stories selected for this interest.</p>
+          </div>
+          <div class="refresh-stack">
+            <button id="refresh-button" class="refresh-button" type="button"><span aria-hidden="true">↻</span> Refresh feed</button>
+            <span id="last-refresh" class="last-refresh">Not refreshed yet</span>
+          </div>
+        </div>
+
+        <div class="interest-actions">
+          <button id="rename-interest-button" class="quiet-button" type="button" aria-expanded="false" aria-controls="rename-interest-form">Rename</button>
+          <button id="delete-interest-button" class="danger-button" type="button">Delete interest</button>
+          <form id="rename-interest-form" hidden>
+            <label for="rename-interest-input">New name</label>
+            <div class="composer-row">
+              <input id="rename-interest-input" name="interest" maxlength="40" autocomplete="off" required>
+              <button class="primary-button" type="submit">Save name</button>
+              <button id="cancel-rename-button" class="quiet-button" type="button">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <details id="custom-feeds-panel" class="custom-feeds-panel">
+          <summary class="custom-feeds-summary">
+            <span>Custom feeds</span>
+            <span id="custom-feeds-count" class="saved-count">0</span>
+          </summary>
+          <div class="custom-feeds-body">
+            <form id="custom-feed-form" class="custom-feed-form">
+              <label for="custom-feed-url">Add an HTTPS RSS or Atom feed URL (up to 5)</label>
+              <div class="composer-row">
+                <input id="custom-feed-url" name="feedUrl" type="url" autocomplete="off" placeholder="https://example.com/feed.xml" required>
+                <button id="add-custom-feed-button" class="primary-button" type="submit">Add feed</button>
+                <button id="cancel-custom-feed-button" class="quiet-button" type="button">Cancel</button>
+              </div>
+            </form>
+            <p id="custom-feeds-empty" class="custom-feeds-empty">No custom feeds added yet. Add an HTTPS RSS or Atom feed to merge it with Google News and Bing News.</p>
+            <ul id="custom-feeds-list" class="custom-feeds-list"></ul>
+          </div>
+        </details>
+
+        <div class="feed-toolbar">
+          <div class="filter-switch" role="group" aria-label="Choose which stories to show">
+            <button id="latest-filter" class="filter-button is-active" type="button" aria-pressed="true">Latest</button>
+            <button id="saved-filter" class="filter-button" type="button" aria-pressed="false">Saved <span id="saved-count" class="saved-count">0</span></button>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="feed-search" type="search" placeholder="Filter these stories…" autocomplete="off" aria-label="Filter stories">
+            <span class="search-shortcut" aria-hidden="true">/</span>
+          </label>
+        </div>
+
+        <div class="feed-source-note"><span class="source-spark" aria-hidden="true">✦</span> Headlines from Google News, Bing News, and your custom RSS/Atom feeds, using whichever sources respond. Your interest is used as the search term; stories open in your browser.</div>
+        <div id="feed-loading" class="feed-message" hidden><span class="loading-spinner" aria-hidden="true"></span><span>Finding fresh stories…</span></div>
+        <div id="feed-error" class="feed-error" role="alert" hidden>
+          <div><strong>We couldn’t load this feed.</strong><span id="feed-error-text">Check your connection and try again.</span></div>
+          <button id="retry-button" class="quiet-button" type="button">Try again</button>
+        </div>
+        <div id="feed-empty" class="feed-empty" hidden>
+          <div class="empty-news-mark" aria-hidden="true">◌</div>
+          <strong id="feed-empty-title">No stories yet</strong>
+          <span id="feed-empty-text">Try refreshing this interest.</span>
+        </div>
+        <div id="story-list" class="story-list" role="list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Pick one tab. Follow your curiosity.</span>
+      <span>YOUR OS <span class="footer-separator">·</span> FIRST BUILD</span>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+</body>
+</html>

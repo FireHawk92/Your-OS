@@ -1,0 +1,21 @@
+{
+  "name": "your-os-desktop",
+  "productName": "Your OS",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Windows desktop dashboard for live news and switchable interests.",
+  "license": "MIT",
+  "keywords": ["electron", "desktop", "news", "rss", "stream-overlay"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FireHawk92/Your-OS.git"
+  },
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0"
+  }
+}
