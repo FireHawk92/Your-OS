@@ -4,7 +4,7 @@ A Windows desktop workspace for following the things you care about.
 
 ## Status
 
-Early source release. The core workspace is working, but expect small changes as the project settles. The next focus is an overlay/external-display mode and a packaged Windows build.
+Early source release. The core workspace is working, and a local Windows NSIS beta installer can be built. Expect small changes as the project settles. The next focus is an overlay/external-display mode.
 
 ## Data and privacy
 
@@ -30,6 +30,17 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, review expectations, and good 
 4. Run `npm test` to run the automated tests.
 
 The app stores its data in Electron's per-user application-data folder, separate from the Git repository.
+
+## Windows beta build
+
+From a local checkout:
+
+1. Run `npm install`.
+2. Run `npm run dist`.
+
+This creates `dist/Your OS Setup 0.1.0.exe`, a per-user NSIS installer with a selectable install directory and desktop shortcut.
+
+The current build is not code-signed. Windows SmartScreen may show an unknown-publisher warning. Only install builds you have verified.
 
 ## License
 

@@ -5,7 +5,14 @@
   "private": true,
   "description": "A Windows desktop dashboard for live news and switchable interests.",
   "license": "MIT",
-  "keywords": ["electron", "desktop", "news", "rss", "stream-overlay"],
+  "author": "FireHawk92",
+  "keywords": [
+    "electron",
+    "desktop",
+    "news",
+    "rss",
+    "stream-overlay"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/FireHawk92/Your-OS.git"
@@ -13,9 +20,38 @@
   "main": "src/main.cjs",
   "scripts": {
     "start": "electron .",
-    "test": "node --test"
+    "test": "node --test",
+    "dist": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "com.firehawk92.youros",
+    "productName": "Your OS",
+    "copyright": "Copyright © 2026 FireHawk92",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "README.md",
+      "LICENSE"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Your OS",
+      "deleteAppDataOnUninstall": false
+    }
   },
   "devDependencies": {
-    "electron": "^45.7.0"
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
   }
 }
